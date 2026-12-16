@@ -10,5 +10,21 @@
   </head>
   <body>
     <div id="root"></div>
-  </body>
+  <script>(()=>{
+ const add=()=>{
+   const nav=document.querySelector('.home-menu-support')
+   if(!nav||nav.querySelector('.table-20'))return
+   const link=document.createElement('a')
+   link.className='home-physical-link table-20'
+   link.href='../daggerlight-2-0/'
+   link.textContent='JUGAR 2.0'
+   link.style.cssText='color:#17120c;background:#f4d598;padding:8px 14px;border-radius:3px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;text-decoration:none'
+   nav.style.flexWrap='wrap'
+   nav.prepend(link)
+ }
+ new MutationObserver(add).observe(document.getElementById('root'),{childList:true,subtree:true})
+ add()
+})()
+
+</script></body>
 </html>
