@@ -1094,7 +1094,7 @@ return {mount,ready,draw}})()</script><style>/* Mesa de playtest 2.0 */
 .home21 .entry21:focus-visible strong,.home21 .resume21:focus-visible{text-decoration:underline;text-underline-offset:4px}
 .home21 .resume21{clip-path:polygon(0 0,100% 0,calc(100% - 16px) 50%,100% 100%,0 100%,7px 50%);padding:16px 8% 16px 6%;color:#ffe3a7;text-transform:uppercase;font:clamp(14px,1.12vw,20px) var(--font21)}
 .home21 .resume21 span{text-transform:none;text-align:right}
-</style><style>:root{--kingPaper:url("./branding/menu/parchment.webp")}</style><style>.vault{position:fixed;inset:0;z-index:9999;display:grid;grid-template-rows:auto 1fr auto;color:#fff7e2;background:#121011;font:16px Arial;text-align:left}
+</style><style>:root{--kingPaper:url("./branding/menu/parchment.webp")}</style><script>window.dlPlaytest={"host":"https://us.i.posthog.com","token":"phc_ysMiptvADea9SoqkkdoMgCMUoTcYJXfo2ZscYYeY64hx"}</script><style>.vault{position:fixed;inset:0;z-index:9999;display:grid;grid-template-rows:auto 1fr auto;color:#fff7e2;background:#121011;font:16px Arial;text-align:left}
 .vault button{color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .vault button:hover,.vault button[aria-pressed=true]{color:#f6ce81}
 .vTop,.vFoot,.filters,.vLead,.sample div{display:flex;align-items:center;gap:18px}
@@ -1529,6 +1529,63 @@ return {mount,ready,draw}})()</script><style>/* Mesa de playtest 2.0 */
   .workshop .caseTray {gap:3px}
   .workshop .caseTray input {padding:4px}
 }
+.collection22,.copy22 {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.collection22 h1 {margin:0 auto 0 0}
+.collection22 button,.vault .share22,.copy22 button,.shade .historyLink22 {
+  background:#211b17 var(--band-upper) center/auto 140%;
+  color:#ffdf9e;
+  padding:11px 17px;
+  font:bold 15px Arial;
+  border:0;
+  cursor:pointer;
+}
+.vault .share22 {padding-left:0;background:none;text-decoration:underline;text-underline-offset:4px}
+.shade.journal22 {position:fixed;inset:0;z-index:26000;background:#0d0a09b8;display:grid;place-items:center;color:#fff6df}
+.shade.journal22 article {
+  position:relative;
+  width:min(94vw,590px);
+  max-height:92dvh;
+  overflow:auto;
+  padding:clamp(18px,4vw,36px);
+  background:linear-gradient(#130f0eec,#171210f8),var(--band-upper) center/auto 150%,#140e0b;
+  border:0;
+  border-block:2px solid #c19a57;
+  text-align:left;
+  font:16px/1.4 Arial;
+  box-sizing:border-box;
+}
+.shade.journal22 h2 {margin:12px 0;font:clamp(23px,3vw,34px)/1 Archivo;text-transform:uppercase}
+.shade.journal22 small,.journal22 summary b {color:#ebbf79}
+.shade.journal22 p {font:16px/1.4 Georgia;color:#f4e6cf;margin:12px 0}
+.shade.journal22 .close {position:absolute;right:10px;top:8px;color:white;font-size:26px;background:transparent;border:0}
+.journal22 textarea,.journal22 select {
+  display:block;width:100%;box-sizing:border-box;
+  font:16px/1.4 Arial;
+  background:#f4ead9;color:#1e1916;
+  margin:6px 0 12px;padding:10px;
+  border:0;
+}
+.journal22 textarea {min-height:115px;resize:vertical}
+.journal22 button:disabled {opacity:.55}
+.journal22 details,.incoming22 {border-top:1px solid #cea86a54;padding:10px 0}
+.journal22 summary {cursor:pointer}
+.incoming22 {max-height:28dvh;overflow:auto}
+.numbers22 {display:flex;gap:12px;justify-content:space-between;color:#eed4a3;margin:14px 0;font:13px Arial}
+.numbers22 b {display:block;color:white;font:20px Archivo}
+.shade.journal22 .privacy22 {display:flex;align-items:flex-start;gap:10px;margin-top:18px;font-size:14px}
+.shade.journal22 .privacy22 input {width:18px;height:18px;flex:none;margin:1px}
+.shade.final20 article,.shade .options20 {max-height:92dvh;overflow:auto}
+@media(max-width:640px) {
+ .collection22 {gap:8px}
+ .collection22 h1 {width:100%}
+ .collection22 button {font-size:13px;padding:8px 12px}
+ .support21 {flex-wrap:wrap}
+ .drawerActions {flex-wrap:wrap}
+}
+.cases .caseScrim {z-index:8} .cases .caseModal {z-index:10} .cases .addCopy {z-index:11}
+.casesPage>.privacy22 {display:flex;align-items:center;gap:8px;font:14px/1.25 Arial;color:#463a2c;margin:-8px 0 20px}
+.casesPage>.privacy22 input {accent-color:#392416;margin:0;width:16px;height:16px;flex:none}
+@media(max-width:700px){.casesPage>.privacy22{margin:12px 0;font-size:12px}}
 </style></head>
 <body style="margin:0;background:#0b1417"><div id="root"></div><script>var Am=Object.defineProperty;var Im=(xn,Be,Qn)=>Be in xn?Am(xn,Be,{enumerable:!0,configurable:!0,writable:!0,value:Qn}):xn[Be]=Qn;var Ur=(xn,Be,Qn)=>Im(xn,typeof Be!="symbol"?Be+"":Be,Qn);(function(){"use strict";var xn={exports:{}},Be={},Qn={exports:{}},$={};/**
  * @license React
@@ -1795,6 +1852,294 @@ function Em({scene:e,done:n}){var h;const[t,r]=O.useState(0),{before:i,table:l,p
     ].map(([i, name, tag, tip, keys]) => ({ i, name, tag, tip, cards: [base[i].cards[0], ...keys.split(' ').flatMap(k => Array(2).fill(k.slice(0, 3) + '-' + k.slice(3)))] }));
     return [...base, ...mixed].map((d, i) => ({ ...d, id: "preset-" + i }));
 }
+const project22 = window.dlPlaytest;
+const historyKey22 = 'daggerlight.history.22';
+const queueKey22 = 'daggerlight.outbox.22';
+const statsOff22 = 'daggerlight.statsOff';
+const resultNames22 = ['Victoria', 'Derrota'];
+function deckCode22(deck) {
+    const bytes = new TextEncoder().encode(JSON.stringify([deck.name.slice(0, 60), deck.cards]));
+    return 'DL1-' + btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+}
+function decodeDeck22(text) {
+    const raw = text.trim().split('#mazo=').pop();
+    if (!/^DL1-[\w-]{1,1500}$/.test(raw))
+        throw Error('Código de mazo inválido.');
+    let data;
+    try {
+        const binary = atob(raw.slice(4).replaceAll('-', '+').replaceAll('_', '/'));
+        data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(binary, c => c.charCodeAt(0))));
+    }
+    catch {
+        throw Error('El código está incompleto o dañado.');
+    }
+    if (!Array.isArray(data) || typeof data[0] !== 'string' || !Array.isArray(data[1]) || !data[1].every(k => typeof k === 'string'))
+        throw Error('Revisá el código del mazo.');
+    const cards = data[1];
+    Vc(cards);
+    const i = decks.findIndex(d => d.cards[0] === cards[0]);
+    if (i < 0)
+        throw Error('El mazo debe empezar con su campeón.');
+    return { i, name: data[0].trim().slice(0, 60) || title(cards[0]), cards, tag: 'Personalizado', tip: '' };
+}
+function Exchange22({ deck, initial, close, save }) {
+    const code = deck ? deckCode22(deck) : '';
+    const link = location.origin + location.pathname + '#mazo=' + code;
+    const [value, write] = useState(code || initial || ''), [note, notify] = useState('');
+    let incoming, problem;
+    if (!deck && value) {
+        try {
+            incoming = decodeDeck22(value);
+        }
+        catch (e) {
+            problem = e.message;
+        }
+    }
+    async function copy(text) {
+        write(text);
+        try {
+            await navigator.clipboard.writeText(text);
+            notify('Copiado.');
+        }
+        catch {
+            notify('Seleccioná el texto y copialo.');
+        }
+    }
+    return React.createElement("div", { className: "shade journal22", onClick: close },
+        React.createElement("article", { role: "dialog", onClick: e => e.stopPropagation() },
+            React.createElement("button", { className: "close", "aria-label": "Cerrar", onClick: close }, "\u00D7"),
+            React.createElement("small", null, "Colecci\u00F3n"),
+            React.createElement("h2", null, deck ? 'Compartir mazo' : 'Importar mazo'),
+            deck && React.createElement("p", null, deck.name),
+            React.createElement("textarea", { autoFocus: true, "aria-label": "C\u00F3digo de mazo", placeholder: "Peg\u00E1 el c\u00F3digo o enlace del mazo", maxLength: 2048, readOnly: !!deck, value: value, onFocus: e => e.target.select(), onChange: e => { write(e.target.value); notify(''); } }),
+            incoming && React.createElement(React.Fragment, null,
+                React.createElement("h3", null, incoming.name),
+                React.createElement("p", null,
+                    title(incoming.cards[0]),
+                    " \u00B7 ",
+                    factionList(incoming).map(k => factions[k]).join(' / ')),
+                React.createElement("div", { className: "incoming22" }, [...new Set(incoming.cards)].map(k => React.createElement("div", { key: k },
+                    title(k),
+                    " \u00D7",
+                    incoming.cards.filter(c => c === k).length)))),
+            React.createElement("p", { role: "status" }, problem || note),
+            deck ? React.createElement("div", { className: "copy22" },
+                React.createElement("button", { className: "foil", onClick: () => copy(code) }, "Copiar c\u00F3digo"),
+                location.protocol === 'https:' && React.createElement("button", { onClick: () => copy(link) }, "Copiar enlace")) :
+                React.createElement("button", { className: "foil", disabled: !incoming, onClick: () => { const err = save(incoming); if (err)
+                        notify(err);
+                    else
+                        close(); } }, "Guardar en mi colecci\u00F3n")));
+}
+function summary22(match) {
+    const { g, human, cpu } = match;
+    const lists = match.custom || [decks[human].cards, decks[cpu].cards];
+    const duels = g.log.filter(x => x.kind === 'result');
+    const wins = duels.filter(x => x.side === 0 && !x.detail.startsWith('Empate'));
+    const cards = new Map();
+    for (const win of wins) {
+        const id = win.source.split(':')[0];
+        if (catalog[id])
+            cards.set(id, (cards.get(id) || 0) + 1);
+    }
+    const best = [...cards].sort((a, b) => b[1] - a[1])[0];
+    let damage = 0, healing = 0;
+    for (const x of g.log) {
+        if (x.side === 0 && x.kind === 'heal')
+            healing += x.amount;
+        if (x.side === 1 && (x.kind === 'combat' || (x.kind === 'direct' && ['SAN-C01', 'PRI-C01'].includes(x.source.split(':')[0]))))
+            damage -= x.amount;
+    }
+    return {
+        match_id: match.playtestId, champion: title(lists[0][0]), opponent: title(lists[1][0]),
+        outcome: g.phase === 'over' ? (resultNames22[g.result] || 'Empate') : 'En curso',
+        rounds: g.round, duel: g.duel, duels: duels.length, duels_won: wins.length, damage, healing,
+        star_card: best ? title(best[0]) : '', star_wins: best?.[1] || 0,
+        deck: lists[0].join(' '), opponent_deck: lists[1].join(' ')
+    };
+}
+function enabled22() {
+    try {
+        return localStorage.getItem(statsOff22) !== '1';
+    }
+    catch {
+        return false;
+    }
+}
+async function send22(event, properties, uuid, timestamp) {
+    if (!project22)
+        throw Error('Sin conexión al proyecto.');
+    const response = await fetch(project22.host + '/i/v0/e/', {
+        method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
+        headers: { 'Content-Type': 'text/plain' }, signal: AbortSignal.timeout(12000),
+        body: JSON.stringify({ api_key: project22.token, event, uuid, timestamp,
+            properties: { ...properties, version: '2.2', distinct_id: properties.match_id || uuid,
+                $process_person_profile: false, $geoip_disable: true, $ip: null } })
+    });
+    if (!response.ok || (await response.json()).status !== 'Ok')
+        throw Error('No se pudo enviar.');
+}
+let uploading22 = false;
+async function flush22() {
+    if (!project22 || uploading22 || !enabled22())
+        return;
+    uploading22 = true;
+    try {
+        for (const entry of readCases(queueKey22)) {
+            if (!enabled22())
+                break;
+            await send22('daggerlight_match_completed', entry.stats, entry.stats.match_id, entry.date);
+            const rest = readCases(queueKey22).filter(x => x.stats.match_id !== entry.stats.match_id);
+            localStorage.setItem(queueKey22, JSON.stringify(rest));
+        }
+    }
+    catch { /* Retry on reconnect or next visit with the same event UUID. */ }
+    finally {
+        uploading22 = false;
+    }
+}
+function useHistory22(match) {
+    useEffect(() => {
+        flush22();
+        window.addEventListener('online', flush22);
+        return () => window.removeEventListener('online', flush22);
+    }, []);
+    useEffect(() => {
+        if (match.lesson || !match.playtestId || match.g.phase !== 'over')
+            return;
+        const history = readCases(historyKey22);
+        if (history.some(x => x.stats.match_id === match.playtestId))
+            return;
+        const entry = { date: new Date().toISOString(), stats: summary22(match) };
+        try {
+            localStorage.setItem(historyKey22, JSON.stringify([entry, ...history].slice(0, 100)));
+            if (project22 && enabled22()) {
+                localStorage.setItem(queueKey22, JSON.stringify([...readCases(queueKey22), entry].slice(-100)));
+                flush22();
+            }
+        }
+        catch {
+            console.warn('No se pudo guardar el resultado en este dispositivo.');
+        }
+    }, [match]);
+}
+function Totals22({ stats }) {
+    return React.createElement("div", { className: "numbers22" }, [['Duelos ganados', stats.duels_won + ' / ' + stats.duels], ['Daño infligido', stats.damage], ['Vida recuperada', stats.healing]].map(([key, n]) => React.createElement("span", { key: key },
+        React.createElement("b", null, n),
+        key)));
+}
+function Sharing22() {
+    const [enabled, setEnabled] = useState(enabled22);
+    const [problem, warn] = useState('');
+    function toggle() {
+        try {
+            localStorage.setItem(statsOff22, enabled ? '1' : '0');
+            if (enabled)
+                localStorage.removeItem(queueKey22);
+            setEnabled(!enabled);
+        }
+        catch {
+            warn('El navegador no pudo guardar la preferencia.');
+        }
+    }
+    return project22 ? React.createElement("label", { className: "privacy22" },
+        React.createElement("input", { type: "checkbox", checked: enabled, onChange: toggle }),
+        "Compartir resultados y listas de cartas con Daggerlight en PostHog, sin tu nombre ni avatar. ",
+        problem) : null;
+}
+function History22({ back }) {
+    const rows = readCases(historyKey22);
+    const wins = rows.filter(x => x.stats.outcome === 'Victoria').length;
+    const totals = { duels: 0, duels_won: 0, damage: 0, healing: 0 };
+    for (const { stats } of rows)
+        for (const key in totals)
+            totals[key] += stats[key];
+    return React.createElement("div", { className: "shade journal22" },
+        React.createElement("article", { role: "dialog" },
+            React.createElement("button", { className: "close", onClick: back, "aria-label": "Volver al perfil" }, "\u00D7"),
+            React.createElement("small", null, "Perfil de jugador"),
+            React.createElement("h2", null, "Mis estad\u00EDsticas"),
+            React.createElement("p", null, "\u00DAltimas 100 partidas contra la IA en este navegador. El tutorial queda fuera del historial."),
+            React.createElement(Sharing22, null),
+            rows.length ? React.createElement(React.Fragment, null,
+                React.createElement("h3", null,
+                    wins,
+                    " de ",
+                    rows.length,
+                    " ganadas \u00B7 ",
+                    Math.round(wins / rows.length * 100),
+                    "%"),
+                React.createElement(Totals22, { stats: totals }),
+                rows.map(({ date, stats: s }) => React.createElement("details", { key: s.match_id },
+                    React.createElement("summary", null,
+                        React.createElement("b", null, s.outcome),
+                        " \u00B7 ",
+                        s.champion,
+                        " vs. ",
+                        s.opponent),
+                    React.createElement("small", null,
+                        new Date(date).toLocaleString('es-AR'),
+                        " \u00B7 Ronda ",
+                        s.rounds),
+                    React.createElement(Totals22, { stats: s }),
+                    s.star_card && React.createElement("p", null,
+                        "M\u00E1s duelos ganados \u00B7 ",
+                        s.star_card,
+                        " (",
+                        s.star_wins,
+                        ")")))) : React.createElement("p", null, "Termin\u00E1 tu primera partida para ver el resultado ac\u00E1.")));
+}
+function Note22({ match, back, issue = false }) {
+    const [topic, choose] = useState(issue ? 'Error' : 'Opinión');
+    const [message, write] = useState(''), [state, mark] = useState('');
+    const [uuid, renew] = useState(() => crypto.randomUUID());
+    const sending = state === 'sending';
+    const stats = match ? summary22(match) : {};
+    async function submit(e) {
+        e.preventDefault();
+        if (!message.trim() || sending)
+            return;
+        mark('sending');
+        try {
+            await send22('daggerlight_playtest_note', { ...stats, topic, message: message.trim() }, uuid, new Date().toISOString());
+            mark('sent');
+        }
+        catch {
+            mark('error');
+        }
+    }
+    return React.createElement("div", { className: "shade journal22" },
+        React.createElement("article", { role: "dialog" },
+            React.createElement("button", { className: "close", "aria-label": "Cerrar", disabled: sending, onClick: back }, "\u00D7"),
+            React.createElement("small", null, "Daggerlight \u00B7 Playtest"),
+            state === 'sent' ? React.createElement(React.Fragment, null,
+                React.createElement("h2", null, "Gracias por escribirnos"),
+                React.createElement("p", null, "Recibimos tu mensaje."),
+                React.createElement("button", { className: "gold", onClick: back }, "Volver")) :
+                React.createElement("form", { onSubmit: submit },
+                    React.createElement("h2", null, topic === 'Error' ? 'Reportar un error' : 'Dejar un comentario'),
+                    match && React.createElement("p", null,
+                        stats.champion,
+                        " vs. ",
+                        stats.opponent,
+                        " \u00B7 Ronda ",
+                        stats.rounds,
+                        ", duelo ",
+                        stats.duel),
+                    React.createElement("label", null,
+                        "Tema",
+                        React.createElement("select", { disabled: sending, value: topic, onChange: e => { choose(e.target.value); renew(crypto.randomUUID()); } }, ['Opinión', 'Lo que me gustó', 'Idea de carta', 'Nueva mecánica', 'Balance', 'Reglas', 'Error'].map(t => React.createElement("option", { key: t }, t)))),
+                    React.createElement("textarea", { "aria-label": "Mensaje", required: true, disabled: sending, maxLength: 1800, value: message, onChange: e => { write(e.target.value); if (state === 'error') {
+                            renew(crypto.randomUUID());
+                            mark('');
+                        } }, placeholder: topic === 'Error' ? '¿Qué jugaste? ¿Qué esperabas que pasara y qué pasó?' : '¿Qué te gustaría contarnos?' }),
+                    React.createElement("p", null,
+                        "El equipo de Daggerlight recibir\u00E1 tu mensaje",
+                        match ? ' y el resumen de la partida con ambos mazos' : '',
+                        " en PostHog. Evit\u00E1 incluir datos personales."),
+                    state === 'error' && React.createElement("p", { role: "alert" }, "No pudimos confirmar el env\u00EDo. Revis\u00E1 tu conexi\u00F3n y volv\u00E9 a intentar."),
+                    React.createElement("button", { className: "gold", disabled: sending || !message.trim() }, sending ? 'Enviando…' : 'Enviar'))));
+}
 function ChampionGallery({ choose, close }) {
     const [selected, select] = useState(leaders[0]);
     const [reading, read] = useState(false);
@@ -1999,6 +2344,13 @@ catch {
     return [];
 } }
 function Decks({ match, close, play, postLesson }) {
+    const [library, showLibrary] = useState(false);
+    const [exchange, share] = useState(() => location.hash.startsWith('#mazo=') ? { initial: location.hash } : null);
+    function endExchange() {
+        if (location.hash.startsWith('#mazo='))
+            history.replaceState(null, '', location.pathname + location.search);
+        share(null);
+    }
     const presets = casePresets(), trials = caseTrials(presets);
     const [mine, setMine] = useState(() => readCases('deckLab1').filter(d => d && Array.isArray(d.cards) && d.cards.every(k => catalog[k]))), [favs, setFavs] = useState(() => readCases('case-favs'));
     const [pair, setPair] = useState(() => [presets[match.human] || presets[0], presets[Math.floor(Math.random() * decks.length)]]);
@@ -2035,11 +2387,17 @@ function Decks({ match, close, play, postLesson }) {
         warn(e.message);
     } }
     useEffect(() => { function escape(e) { if (e.key === 'Escape') {
-        if (view)
+        if (exchange)
+            endExchange();
+        else if (library)
+            showLibrary(false);
+        else if (view)
             inspect('');
         else if (peek)
             setPeek(null);
-    } } window.addEventListener('keydown', escape); return () => window.removeEventListener('keydown', escape); }, [view, peek]);
+    } } window.addEventListener('keydown', escape); return () => window.removeEventListener('keydown', escape); }, [view, peek, exchange, library]);
+    if (library)
+        return React.createElement(Collection, { set: () => showLibrary(false) });
     if (building)
         return React.createElement(CaseBuilder, { initial: draft, onSave: keep, onClose: () => build(false) });
     return React.createElement("main", { className: "vault cases" },
@@ -2047,7 +2405,10 @@ function Decks({ match, close, play, postLesson }) {
             React.createElement("button", { onClick: close }, "\u2190 Men\u00FA"),
             React.createElement("b", null, "DAGGERLIGHT")),
         React.createElement("div", { className: "casesPage" },
-            React.createElement("h1", null, "Colecci\u00F3n de mazos"),
+            React.createElement("div", { className: "collection22" },
+                React.createElement("h1", null, "Colecci\u00F3n"),
+                React.createElement("button", { onClick: () => showLibrary(true) }, "Ver cartas"),
+                React.createElement("button", { onClick: () => share({}) }, "Importar mazo")),
             React.createElement("div", { className: "caseFilters" },
                 React.createElement("select", { "aria-label": "Tipo de mazo", value: type, onChange: e => setType(e.target.value) },
                     React.createElement("option", { value: "" }, "Todos los arquetipos"),
@@ -2058,6 +2419,7 @@ function Decks({ match, close, play, postLesson }) {
                 React.createElement("button", { "aria-pressed": onlyFav, onClick: () => filterFav(!onlyFav) },
                     onlyFav ? '♥' : '♡',
                     " Favoritos")),
+            React.createElement(Sharing22, null),
             React.createElement("div", { className: "caseGrid" },
                 React.createElement("button", { className: "newCase", onClick: () => { edit(null); build(true); } },
                     React.createElement("span", null, "\uFF0B"),
@@ -2091,6 +2453,7 @@ function Decks({ match, close, play, postLesson }) {
                 React.createElement("div", { className: "drawerActions" },
                     React.createElement("button", { className: "foil", onClick: () => select(peek) }, side ? 'Elegir para la IA' : 'Elegir este mazo'),
                     React.createElement("button", { onClick: () => { edit(peek); setPeek(null); build(true); } }, peek.own ? 'Editar mazo' : 'Editar copia')),
+                React.createElement("button", { className: "share22", onClick: () => share({ deck: peek }) }, "Compartir mazo"),
                 React.createElement("h3", null,
                     "Lista de cartas \u00B7 ",
                     peek.cards.length),
@@ -2099,6 +2462,7 @@ function Decks({ match, close, play, postLesson }) {
                     React.createElement("b", null,
                         "\u00D7",
                         peek.cards.filter(t => t === k).length))))),
+        exchange && React.createElement(Exchange22, { ...exchange, close: endExchange, save: keep }),
         postLesson && React.createElement(DeckGuide21, null),
         view && React.createElement(CaseInspect, { id: view, close: () => inspect('') }));
 }
@@ -2174,7 +2538,7 @@ function CaseInspect({ id, close }) {
   }
   function Lobby({ match, play, resume }) {
     const [tab, show] = useState(() => {
-      if (location.hash === "#reglas") return "guide";
+      if(location.hash.startsWith("#mazo="))return "decks";if (location.hash === "#reglas") return "guide";
       if (location.hash === "#novedades") return "news";
       try {
         return localStorage.getItem("intro-rey-21")?"main":"tiger";
@@ -2214,8 +2578,8 @@ function CaseInspect({ id, close }) {
       window.addEventListener("keydown", back, true);
       return () => window.removeEventListener("keydown", back, true);
     }, [tab]);
-    if (tab === "decks") return /* @__PURE__ */ React.createElement(Decks, { match, close, play });
-    return /* @__PURE__ */ React.createElement("div", { className: "home21" },tab==="tiger"&&React.createElement(TigerWelcome,{show,play,canResume,profile:me,faces:ids,names:avatarNames,save:(name,avatar,title)=>{localStorage.setItem(nameKey,name);localStorage.setItem(profileKey,JSON.stringify({avatar,title}))}}), /* @__PURE__ */ React.createElement("div", { className: "homebar21" }, /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("img", { src: decor + "crown.svg", alt: "" }), "DAGGERLIGHT ", /* @__PURE__ */ React.createElement("i", null, "2.1")), /* @__PURE__ */ React.createElement("button", { className: "user21", onClick: () => show("profile") }, /* @__PURE__ */ React.createElement("img", { src: playerFace(me.avatar), alt: "" }), /* @__PURE__ */ React.createElement("span", null, me.name, /* @__PURE__ */ React.createElement("small", null, me.title || "Editar perfil")))), /* @__PURE__ */ React.createElement("div", { className: "homecontent21" }, /* @__PURE__ */ React.createElement("div", { className: "hero21" }, /* @__PURE__ */ React.createElement("img", { alt: "", src: decor + "splash-art.webp" }), /* @__PURE__ */ React.createElement("h1", null, "Daggerlight"), /* @__PURE__ */ React.createElement("p", null, "La mano que eleg\xEDs determina el poder que ejerc\xE9s.")), /* @__PURE__ */ React.createElement("div", { className: "homeactions21" }, canResume && /* @__PURE__ */ React.createElement("button", { className: "resume21", onClick: resume }, end ? "Ver resultado" : "Continuar partida", " ", /* @__PURE__ */ React.createElement("span", null, "Ronda ", match.g.round, " \xB7 Duelo ", match.g.duel)), [["decks", "Jugar", "Eleg\xED tu mazo y enfrentate a la IA.", "dagger"], ["tiger", "Aprender a jugar", "Tu primera partida con el Caballero Tigre.", "book"], ["library", "Ver cartas", "Explor\xE1 la colecci\xF3n y sus habilidades.", "egg"]].map(([to, name, note, asset]) => /* @__PURE__ */ React.createElement("button", { className: "entry21", key: to, onClick: () => show(to) }, /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("strong", null, name), /* @__PURE__ */ React.createElement("small", null, note)), /* @__PURE__ */ React.createElement("img", { src: decor + asset + ".webp", alt: "" }))), /* @__PURE__ */ React.createElement("div", { className: "support21" }, /* @__PURE__ */ React.createElement("button", { onClick: () => show("champions") }, "Ver campeones"), /* @__PURE__ */ React.createElement("button", { onClick: () => show("news") }, "Novedades 2.0")))), tab === "news" && /* @__PURE__ */ React.createElement(News23, { close, play: () => show("decks") }), tab === "profile" && /* @__PURE__ */ React.createElement(Profile, { close }), (tab === "library" || tab === "champions") && /* @__PURE__ */ React.createElement(Collection, { initial: tab === "champions" ? "Campe\xF3n" : "Todas", set: close }), tab === "guide" && /* @__PURE__ */ React.createElement("div", { className: "shade", onClick: close }, /* @__PURE__ */ React.createElement("article", { className: "guide21", role: "dialog", onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React.createElement("button", { className: "close", "aria-label": "Cerrar", onClick: close }, "\xD7"), /* @__PURE__ */ React.createElement("small", null, "Daggerlight \xB7 2.0"), /* @__PURE__ */ React.createElement("h1", null, "C\xF3mo jugar"), /* @__PURE__ */ React.createElement("p", null, "Empez\xE1s con 20 de Vida y seis cartas. El objetivo es dejar al rival sin Vida al finalizar un duelo."), /* @__PURE__ */ React.createElement("h2", null, "1. Eleg\xED tu jugada"), /* @__PURE__ */ React.createElement("p", null, "La corona iluminada marca qui\xE9n abre el duelo. Toc\xE1 una carta para verla. Para jugarla, arrastrala a su destino. Mantenela apretada para leerla sin jugarla. En computadora, us\xE1 el clic derecho."), /* @__PURE__ */ React.createElement("h2", null, "2. Resolv\xE9 el duelo"), /* @__PURE__ */ React.createElement("p", null, "Jug\xE1 una Unidad en Siniestra, Trono o Diestra para aprovechar su afinidad. Se enfrentan las dos cartas aunque ocupen posiciones distintas. El Poder m\xE1s alto gana e inflige un punto de da\xF1o base. Dentro de la ronda, quien gana abre el próximo duelo. En empate se mantiene la iniciativa. Al empezar otra ronda, abre quien no abrió la anterior."), /* @__PURE__ */ React.createElement("p", null, "El Campe\xF3n gana al entrar, salvo frente a otro Campe\xF3n. Su pasiva se activa a partir del siguiente duelo. Las Ubicaciones afectan a ambos jugadores."), /* @__PURE__ */ React.createElement("h2", null, "3. Us\xE1 tus recursos"), /* @__PURE__ */ React.createElement("p", null, "Reservar un Objeto cuesta una jugada. En un duelo posterior, cuando tengas prioridad, pod\xE9s equipar tu Unidad activa o usar un Objeto reservado. Si ambos pasan se resuelve la pila, empezando por la \xFAltima respuesta."), /* @__PURE__ */ React.createElement("p", null, "Cada ronda tiene tres duelos. Al terminar se archivan las Unidades y sus Equipos y rob\xE1s tres cartas."), /* @__PURE__ */ React.createElement("h2", null, "Palabras clave"), Object.entries(defs).map(([k, v]) => /* @__PURE__ */ React.createElement("details", { key: k }, /* @__PURE__ */ React.createElement("summary", null, k), /* @__PURE__ */ React.createElement("p", null, v))), /* @__PURE__ */ React.createElement("button", { className: "gold", onClick: () => show("decks") }, "Elegir mazos"))));
+    if(tab==="note")return React.createElement(Note22,{back:close,issue:true});if (tab === "decks") return /* @__PURE__ */ React.createElement(Decks, { match, close, play });
+    return /* @__PURE__ */ React.createElement("div", { className: "home21" },tab==="tiger"&&React.createElement(TigerWelcome,{show,play,canResume,profile:me,faces:ids,names:avatarNames,save:(name,avatar,title)=>{localStorage.setItem(nameKey,name);localStorage.setItem(profileKey,JSON.stringify({avatar,title}))}}), /* @__PURE__ */ React.createElement("div", { className: "homebar21" }, /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("img", { src: decor + "crown.svg", alt: "" }), "DAGGERLIGHT ", /* @__PURE__ */ React.createElement("i", null, "2.2")), /* @__PURE__ */ React.createElement("button", { className: "user21", onClick: () => show("profile") }, /* @__PURE__ */ React.createElement("img", { src: playerFace(me.avatar), alt: "" }), /* @__PURE__ */ React.createElement("span", null, me.name, /* @__PURE__ */ React.createElement("small", null, me.title || "Editar perfil")))), /* @__PURE__ */ React.createElement("div", { className: "homecontent21" }, /* @__PURE__ */ React.createElement("div", { className: "hero21" }, /* @__PURE__ */ React.createElement("img", { alt: "", src: decor + "splash-art.webp" }), /* @__PURE__ */ React.createElement("h1", null, "Daggerlight"), /* @__PURE__ */ React.createElement("p", null, "La mano que eleg\xEDs determina el poder que ejerc\xE9s.")), /* @__PURE__ */ React.createElement("div", { className: "homeactions21" }, canResume && /* @__PURE__ */ React.createElement("button", { className: "resume21", onClick: resume }, end ? "Ver resultado" : "Continuar partida", " ", /* @__PURE__ */ React.createElement("span", null, "Ronda ", match.g.round, " \xB7 Duelo ", match.g.duel)), [["decks", "Jugar", "Eleg\xED tu mazo y enfrentate a la IA.", "dagger"], ["tiger", "Aprender a jugar", "Tu primera partida con el Caballero Tigre.", "book"], ["decks22", "Colección", "Explorá cartas, armá mazos y compartilos.", "egg"]].map(([to, name, note, asset]) => /* @__PURE__ */ React.createElement("button", { className: "entry21", key: to, onClick: () => show(to==="decks22"?"decks":to) }, /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("strong", null, name), /* @__PURE__ */ React.createElement("small", null, note)), /* @__PURE__ */ React.createElement("img", { src: decor + asset + ".webp", alt: "" }))), /* @__PURE__ */ React.createElement("div", { className: "support21" },React.createElement("button",{onClick:()=>show("note")},"Reportar un error"), /* @__PURE__ */ React.createElement("button", { onClick: () => show("champions") }, "Ver campeones"), /* @__PURE__ */ React.createElement("button", { onClick: () => show("news") }, "Novedades 2.0")))), tab === "news" && /* @__PURE__ */ React.createElement(News23, { close, play: () => show("decks") }), tab === "profile" && /* @__PURE__ */ React.createElement(Profile, { close }), (tab === "library" || tab === "champions") && /* @__PURE__ */ React.createElement(Collection, { initial: tab === "champions" ? "Campe\xF3n" : "Todas", set: close }), tab === "guide" && /* @__PURE__ */ React.createElement("div", { className: "shade", onClick: close }, /* @__PURE__ */ React.createElement("article", { className: "guide21", role: "dialog", onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React.createElement("button", { className: "close", "aria-label": "Cerrar", onClick: close }, "\xD7"), /* @__PURE__ */ React.createElement("small", null, "Daggerlight · 2.2"), /* @__PURE__ */ React.createElement("h1", null, "C\xF3mo jugar"), /* @__PURE__ */ React.createElement("p", null, "Empez\xE1s con 20 de Vida y seis cartas. El objetivo es dejar al rival sin Vida al finalizar un duelo."), /* @__PURE__ */ React.createElement("h2", null, "1. Eleg\xED tu jugada"), /* @__PURE__ */ React.createElement("p", null, "La corona iluminada marca qui\xE9n abre el duelo. Toc\xE1 una carta para verla. Para jugarla, arrastrala a su destino. Mantenela apretada para leerla sin jugarla. En computadora, us\xE1 el clic derecho."), /* @__PURE__ */ React.createElement("h2", null, "2. Resolv\xE9 el duelo"), /* @__PURE__ */ React.createElement("p", null, "Jug\xE1 una Unidad en Siniestra, Trono o Diestra para aprovechar su afinidad. Se enfrentan las dos cartas aunque ocupen posiciones distintas. El Poder m\xE1s alto gana e inflige un punto de da\xF1o base. Dentro de la ronda, quien gana abre el próximo duelo. En empate se mantiene la iniciativa. Al empezar otra ronda, abre quien no abrió la anterior."), /* @__PURE__ */ React.createElement("p", null, "El Campe\xF3n gana al entrar, salvo frente a otro Campe\xF3n. Su pasiva se activa a partir del siguiente duelo. Las Ubicaciones afectan a ambos jugadores."), /* @__PURE__ */ React.createElement("h2", null, "3. Us\xE1 tus recursos"), /* @__PURE__ */ React.createElement("p", null, "Reservar un Objeto cuesta una jugada. En un duelo posterior, cuando tengas prioridad, pod\xE9s equipar tu Unidad activa o usar un Objeto reservado. Si ambos pasan se resuelve la pila, empezando por la \xFAltima respuesta."), /* @__PURE__ */ React.createElement("p", null, "Cada ronda tiene tres duelos. Al terminar se archivan las Unidades y sus Equipos y rob\xE1s tres cartas."), /* @__PURE__ */ React.createElement("h2", null, "Palabras clave"), Object.entries(defs).map(([k, v]) => /* @__PURE__ */ React.createElement("details", { key: k }, /* @__PURE__ */ React.createElement("summary", null, k), /* @__PURE__ */ React.createElement("p", null, v))), /* @__PURE__ */ React.createElement("button", { className: "gold", onClick: () => show("decks") }, "Elegir mazos"))));
   }
   function News23({ close, play }) {
     const [copied, status] = useState(false);
@@ -2331,10 +2695,10 @@ function CaseInspect({ id, close }) {
     const [hint,hintSet]=useState(""); const glow = g.opener === s;
     return /* @__PURE__ */ React.createElement("section", { className: "seat seat" + s + " seat20 " + (glow ? "first20" : "") }, /* @__PURE__ */ React.createElement("button", { className: "identity", onClick: show, "aria-label": profile.name + " \xB7 Estado de la mesa" + (glow ? " \xB7 Iniciativa" : "") }, /* @__PURE__ */ React.createElement("img", { src: playerFace(profile.avatar), alt: "" }), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, profile.name), profile.title && /* @__PURE__ */ React.createElement("small", null, profile.title)), /* @__PURE__ */ React.createElement("em", null, p.hp)),me&&React.createElement("span",{className:"pocketDeck"},"Mazo ",React.createElement("b",null,p.deck.length)), hint&&React.createElement("div",{className:"tigerHint",onClick:()=>hintSet("")},React.createElement("b",null,hint+" · "+(hint==="Simetría"?(p.symmetry||0):flags.find(a=>a[0]===hint)?.[1]?"Activo":"Inactivo")+" ×"),defs[hint]),!!flags.length && /* @__PURE__ */ React.createElement("button", { className: "counts20 flags23", onClick: ev=>{const el=ev.target.closest("span");hintSet(el?.dataset.term||flags[0][0])} }, flags.map(([k, on, t]) => /* @__PURE__ */ React.createElement("span", { key: k, className: t + (on ? " lit" : ""), "data-term":k,title: defs[k] }, k, " ", /* @__PURE__ */ React.createElement("b", null, t === "balance" ? ["\u2014", "I", "II", "III"][p.symmetry || 0] : on ? "Activo" : "Inactivo")))));
   }
-  function Profile({ close }) {
+  function Profile({ close }) { const [history,go]=useState(false);
     const [p, set] = useState(readProfile);
     const [error, err] = useState("");
-    function save() {
+    if(history)return React.createElement(History22,{back:()=>go(false)});function save() {
       try {
         localStorage.setItem(nameKey, p.name.trim().slice(0, 20) || "Vos");
         localStorage.setItem(profileKey, JSON.stringify({ title: p.title.trim().slice(0, 27), avatar: p.avatar }));
@@ -2343,7 +2707,7 @@ function CaseInspect({ id, close }) {
         err("El navegador no pudo guardar el perfil.");
       }
     }
-    return /* @__PURE__ */ React.createElement("div", { className: "shade" }, /* @__PURE__ */ React.createElement("article", { role: "dialog", "aria-label": "Perfil" }, /* @__PURE__ */ React.createElement("button", { className: "close", onClick: close }, "\xD7"), /* @__PURE__ */ React.createElement("small", null, "Perfil de jugador"), /* @__PURE__ */ React.createElement("h1", null, "Tu identidad"), /* @__PURE__ */ React.createElement("label", null, "Nombre", /* @__PURE__ */ React.createElement("input", { maxLength: 20, value: p.name, onChange: (e) => set({ ...p, name: e.target.value }) })), /* @__PURE__ */ React.createElement("label", null, "T\xEDtulo opcional", /* @__PURE__ */ React.createElement("input", { maxLength: 27, value: p.title, onChange: (e) => set({ ...p, title: e.target.value }) })), /* @__PURE__ */ React.createElement("div", { className: "faces20" }, ids.map((id, i) => /* @__PURE__ */ React.createElement("button", { key: id, "aria-label": avatarNames[i], "aria-pressed": p.avatar === id, onClick: () => set({ ...p, avatar: id }) }, /* @__PURE__ */ React.createElement("img", { src: playerFace(id), alt: "" })))), /* @__PURE__ */ React.createElement("button", { className: "gold", onClick: save }, "Guardar perfil"), error));
+    return /* @__PURE__ */ React.createElement("div", { className: "shade" }, /* @__PURE__ */ React.createElement("article", { role: "dialog", "aria-label": "Perfil" }, /* @__PURE__ */ React.createElement("button", { className: "close", onClick: close }, "\xD7"), /* @__PURE__ */ React.createElement("small", null, "Perfil de jugador"), /* @__PURE__ */ React.createElement("h1", null, "Tu identidad"),React.createElement("button",{className:"historyLink22",onClick:()=>go(true)},"Mis estadísticas"), /* @__PURE__ */ React.createElement("label", null, "Nombre", /* @__PURE__ */ React.createElement("input", { maxLength: 20, value: p.name, onChange: (e) => set({ ...p, name: e.target.value }) })), /* @__PURE__ */ React.createElement("label", null, "T\xEDtulo opcional", /* @__PURE__ */ React.createElement("input", { maxLength: 27, value: p.title, onChange: (e) => set({ ...p, title: e.target.value }) })), /* @__PURE__ */ React.createElement("div", { className: "faces20" }, ids.map((id, i) => /* @__PURE__ */ React.createElement("button", { key: id, "aria-label": avatarNames[i], "aria-pressed": p.avatar === id, onClick: () => set({ ...p, avatar: id }) }, /* @__PURE__ */ React.createElement("img", { src: playerFace(id), alt: "" })))), /* @__PURE__ */ React.createElement("button", { className: "gold", onClick: save }, "Guardar perfil"), error));
   }
   function Collection({ set, initial = "Todas" }) {
     const [pick, select] = useState(""), [type, filter] = useState(initial), [query, search] = useState(""), [page, go] = useState(0);
@@ -2362,19 +2726,19 @@ function CaseInspect({ id, close }) {
     } }, ["Todas", "Unidad", "Campe\xF3n", "Equipo", "Uso", "Hechizo", "Ubicaci\xF3n"].map((k) => /* @__PURE__ */ React.createElement("option", { key: k }, k)))), /* @__PURE__ */ React.createElement("div", { className: "shelf20" }, list.slice(page * 8, page * 8 + 8).map((id) => /* @__PURE__ */ React.createElement("button", { "aria-label": title(id), onClick: () => select(id), key: id }, /* @__PURE__ */ React.createElement(Face, { id })))), /* @__PURE__ */ React.createElement("div", { className: "steps20" }, /* @__PURE__ */ React.createElement("button", { disabled: !page, onClick: () => go(page - 1) }, "Anterior"), /* @__PURE__ */ React.createElement("span", null, list.length ? 1 + page * 8 : 0, " \u2013 ", Math.min(page * 8 + 8, list.length), " de ", list.length), /* @__PURE__ */ React.createElement("button", { disabled: page * 8 + 8 >= list.length, onClick: () => go(page + 1) }, "Siguiente"))));
   }
   function Panel({ dark,toggleDark,air, reduced, mode, set, id, moves, send, match, restart, finished, resetEnd }) {
-    if(finished&&match.lesson&&!mode)return React.createElement(Decks,{match,postLesson:true,close:()=>set("home"),play:restart});if (mode === "new") return /* @__PURE__ */ React.createElement(Decks, { match, close: () => set(null), play: restart });
+    if(finished&&match.lesson&&!mode)return React.createElement(Decks,{match,postLesson:true,close:()=>set("home"),play:restart});if(mode==="issue"||mode==="feedback")return React.createElement(Note22,{match,issue:mode==="issue",back:()=>set(mode==="issue"?"menu":null)});if (mode === "new") return /* @__PURE__ */ React.createElement(Decks, { match, close: () => set(null), play: restart });
     if (mode === "library") return /* @__PURE__ */ React.createElement(Collection, { set });
     if (mode === "profile") return /* @__PURE__ */ React.createElement(Profile, { close: () => set(null) });
     if (mode === "move") return /* @__PURE__ */ React.createElement("div", { className: "shade", onClick: () => set(null) }, /* @__PURE__ */ React.createElement("article", { role: "dialog", className: "move20", onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React.createElement("button", { className: "close", onClick: () => set(null) }, "\xD7"), /* @__PURE__ */ React.createElement("button", { className: "move-art21", "aria-label": "Ampliar carta", onClick: () => set("inspect") }, /* @__PURE__ */ React.createElement(Art, { id })), /* @__PURE__ */ React.createElement("small", null, "Eleg\xED el objetivo"), /* @__PURE__ */ React.createElement("h1", null, title(id)), /* @__PURE__ */ React.createElement("div", { className: "actions" }, moves.map((m, j) => /* @__PURE__ */ React.createElement("button", { className: "gold", key: j, onClick: () => send(m) }, keyOf(id) === "SIN-018" ? title(m.target.split(">")[0]) : label(m)))), /* @__PURE__ */ React.createElement("button", { className: "read20", onClick: () => set("inspect") }, "Inspeccionar carta")));
-    if (mode === "menu") return /* @__PURE__ */ React.createElement("div", { className: "shade", onClick: () => set(null) }, /* @__PURE__ */ React.createElement("article", { role: "dialog", className: "options20", onClick: (ev) => ev.stopPropagation() }, /* @__PURE__ */ React.createElement("button", { className: "close", onClick: () => set(null) }, "\xD7"), /* @__PURE__ */ React.createElement("small", null, "Daggerlight \xB7 2.0"), /* @__PURE__ */ React.createElement("h1", null, "Men\xFA"), [[null, "Volver a la mesa"], ["new", "Nueva partida y mazos"], ["profile", "Perfil y avatar"], ["library", "Colecci\xF3n 2.0"], ["help", "Reglas y animaci\xF3n"], ["state", "Estado de la mesa"], ["log", "Historial"]].map(([k, v]) => /* @__PURE__ */ React.createElement("button", { key: v, onClick: () => set(k) }, v)), React.createElement("button",{"aria-pressed":dark,onClick:toggleDark},dark?"Tablero · Nocturno":"Tablero · Marfil"),React.createElement("button",{disabled:reduced,"aria-pressed":air.on&&!reduced,onClick:air.toggle},reduced?"Ambiente · Animación desactivada":air.on?"Ambiente · Activado":"Ambiente · Desactivado"),React.createElement("button", { onClick: () => set("home") }, "Men\xFA principal")));
+    if (mode === "menu") return /* @__PURE__ */ React.createElement("div", { className: "shade", onClick: () => set(null) }, /* @__PURE__ */ React.createElement("article", { role: "dialog", className: "options20", onClick: (ev) => ev.stopPropagation() }, /* @__PURE__ */ React.createElement("button", { className: "close", onClick: () => set(null) }, "\xD7"), /* @__PURE__ */ React.createElement("small", null, "Daggerlight \xB7 2.0"), /* @__PURE__ */ React.createElement("h1", null, "Men\xFA"), [[null, "Volver a la mesa"], ["new", "Nueva partida y mazos"], ["profile", "Perfil y avatar"], ["library", "Colecci\xF3n 2.0"], ["help", "Reglas y animaci\xF3n"], ["issue","Reportar un error"],["state", "Estado de la mesa"], ["log", "Historial"]].map(([k, v]) => /* @__PURE__ */ React.createElement("button", { key: v, onClick: () => set(k) }, v)), React.createElement("button",{"aria-pressed":dark,onClick:toggleDark},dark?"Tablero · Nocturno":"Tablero · Marfil"),React.createElement("button",{disabled:reduced,"aria-pressed":air.on&&!reduced,onClick:air.toggle},reduced?"Ambiente · Animación desactivada":air.on?"Ambiente · Activado":"Ambiente · Desactivado"),React.createElement("button", { onClick: () => set("home") }, "Men\xFA principal")));
     if (mode || !finished) return null;
     const { g, human, cpu, custom } = match, lists = custom || [decks[human].cards, decks[cpu].cards];
     function replay() {
       restart({ ...match, lesson:false,g: newGame22(...lists) });
     }
-    return /* @__PURE__ */ React.createElement("div", { className: "shade final20" }, /* @__PURE__ */ React.createElement("article", { role: "dialog" }, /* @__PURE__ */ React.createElement(Crest, null), /* @__PURE__ */ React.createElement("small", null, "Fin de la partida \xB7 Ronda ", g.round), /* @__PURE__ */ React.createElement("h1", null, g.result === "draw" ? "Empate" : g.result === 0 ? "Victoria" : "Derrota"), /* @__PURE__ */ React.createElement("div", { className: "result20" }, g.players.map((p, s) => /* @__PURE__ */ React.createElement("div", { key: s }, /* @__PURE__ */ React.createElement("b", null, s ? "Rival" : readProfile().name), /* @__PURE__ */ React.createElement("strong", null, p.hp), "Vida"))), /* @__PURE__ */ React.createElement("button", { className: "gold", onClick: replay }, "Revancha"), /* @__PURE__ */ React.createElement("button", { onClick: () => set("new") }, "Cambiar mazos"), /* @__PURE__ */ React.createElement("button", { onClick: () => set("log") }, "Historial"), /* @__PURE__ */ React.createElement("button", { onClick: resetEnd }, "Ver mesa"), /* @__PURE__ */ React.createElement("button", { onClick: () => set("home") }, "Men\xFA principal")));
+    return /* @__PURE__ */ React.createElement("div", { className: "shade final20" }, /* @__PURE__ */ React.createElement("article", { role: "dialog" }, /* @__PURE__ */ React.createElement(Crest, null), /* @__PURE__ */ React.createElement("small", null, "Fin de la partida \xB7 Ronda ", g.round), /* @__PURE__ */ React.createElement("h1", null, g.result === "draw" ? "Empate" : g.result === 0 ? "Victoria" : "Derrota"), /* @__PURE__ */ React.createElement("div", { className: "result20" }, g.players.map((p, s) => /* @__PURE__ */ React.createElement("div", { key: s }, /* @__PURE__ */ React.createElement("b", null, s ? "Rival" : readProfile().name), /* @__PURE__ */ React.createElement("strong", null, p.hp), "Vida"))), /* @__PURE__ */ React.createElement("button", { className: "gold", onClick: replay }, "Revancha"),React.createElement("button",{onClick:()=>set("feedback")},"Dejar un comentario"), /* @__PURE__ */ React.createElement("button", { onClick: () => set("new") }, "Cambiar mazos"), /* @__PURE__ */ React.createElement("button", { onClick: () => set("log") }, "Historial"), /* @__PURE__ */ React.createElement("button", { onClick: resetEnd }, "Ver mesa"), /* @__PURE__ */ React.createElement("button", { onClick: () => set("home") }, "Men\xFA principal")));
   }
-  return { Lobby, Toss, Targets24, useHold, Peek, inspectClick, Inspect, Strip, Seat, Panel, Art, Gear, Crest, active };
+  return { useHistory22, Lobby, Toss, Targets24, useHold, Peek, inspectClick, Inspect, Strip, Seat, Panel, Art, Gear, Crest, active };
 }
 
 const T20=tableUI({React:O,card:M,keyOf:Ee,title:V,face:dn,portrait:Gc,options:Bt,label:ed,begin:Xc,decks:rn,catalog:fo,detailMap:{"DEX-001":0,"DEX-002":0,"DEX-003":0,"DEX-004":0,"DEX-006":1,"DEX-007":1,"DEX-008":1,"DEX-009":0,"DEX-011":2,"DEX-012":2,"DEX-C01":2,"DEX-C02":1,"SIN-001":2,"SIN-002":3,"SIN-003":3,"SIN-004":3,"SIN-005":4,"SIN-006":4,"SIN-007":4,"SIN-008":5,"SIN-009":5,"SIN-010":5,"SIN-011":6,"SIN-012":6,"SIN-C01":2,"EMP-001":6,"EMP-002":7,"EMP-003":7,"EMP-005":7,"EMP-006":7,"EMP-007":8,"EMP-008":8,"EMP-009":8,"EMP-010":8,"EMP-012":9,"EMP-C01":9,"EMP-C02":9,"SAN-001":9,"SAN-002":10,"SAN-003":10,"SAN-004":10,"SAN-005":11,"SAN-006":10,"SAN-007":11,"SAN-008":12,"SAN-009":11,"SAN-010":12,"SAN-011":12,"SAN-012":12,"SAN-C01":5,"SAN-C02":12,"PRI-001":13,"PRI-007":13,"PRI-009":13,"PRI-012":1,"PRI-C01":6,"PRI-002":13,"PRI-003":13,"PRI-004":14,"PRI-008":14,"PRI-010":14,"PRI-011":14,"PRI-005":0,"PRI-006":8,"DEX-005":7,"EMP-011":15,"EMP-004":15,"DEX-010":15,"SIN-C02":14}});
@@ -2688,6 +3052,6 @@ function Record21({ g, close }) {
             })));
 }
 
-function Pm(){const air=useIvAir();const [dark,setDark]=O.useState(()=>{try{return localStorage.getItem("dl-nocturno")==="1"}catch{return false}});function toggleDark(){try{localStorage.setItem("dl-nocturno",dark?"0":"1")}catch{}setDark(!dark)}const[review20,reviewSet20]=O.useState(false);var ct,rd,id;const[e,n]=O.useState(km),{g:t,human:r,cpu:i}=e,l=[rn[r].cards[0],rn[i].cards[0]],[a,o]=O.useState(""),[s,c]=O.useState("home"),[h,g]=O.useState(!0),[v,S]=O.useState(()=>matchMedia("(prefers-reduced-motion: reduce)").matches||!Element.prototype.animate),[f,u]=O.useState("idle"),[E,m]=O.useState(null),[d,y]=O.useState(null),w=f!=="idle",k=f==="equip"&&E?.equipment?E.equipment.board:E&&["duel","round","archive","cover"].includes(f)?E.table:t,N=t.phase==="over",A=t.turn===1&&!N,guided=e.lesson&&!N,gate21=lessonGate21(e),I=w||forcedReaction(t)?[]:guided&&t.turn===0?[lessonMove(t)].filter(Boolean):ho(t,0),_=[...t.log].reverse().find(R=>R.kind==="result"),T=I.find(R=>R.type==="pass"),Y=t.choice&&t.turn===0&&!w,fe=Bt(I,a),B=k.players.flatMap(R=>R.gear.filter(Q=>Q.on===a).map(Q=>Q.id)),x=(ct=k.players.flatMap(R=>R.gear).find(R=>R.id===a))==null?void 0:ct.on,z=k.players.some(R=>R.field.some(Q=>Q.id===a))&&[...k.log].reverse().find(R=>R.kind==="power"&&R.source===a),F=z?k.log.filter(R=>R.round===z.round&&R.duel===z.duel&&R.target===a&&["reduce","silence","modify","affinity","equip"].includes(R.kind)):[],C=E?t.players[0].hand.filter(R=>!E.before.players[0].hand.includes(R)):t.players[0].hand;const dlMotion=DLCardMotion.useCardMotion(v,f),dlEquip=DLCardMotion.useEquipment();O.useEffect(()=>{if(!v&&s!=="home")dlLoad().then(mod=>mod.preload()).catch(()=>{})},[v,s==="home"]);const [targets24,setTargets24]=O.useState([]);function U(R,targets){if(gate21&&!(gate21.startsWith("ver")&&I.some(move=>move.id===R)))return;if(!w){o(R);setTargets24(Array.isArray(targets)?targets:[]);c(Array.isArray(targets)?"move":"inspect")}}function L(){u("idle"),m(null),y(null)}function q(R,Q){if(w||N||gate21)return;const onResolve=bi=>{if(!v){const eq=dlEquip.prepare(t,bi.table);m({...bi,before:t,equipment:eq});u(eq?"equip":"duel")}},Re=R.type==="pass"&&forcedReaction(t)?advanceForcedReactions(t,onResolve):_p(t,t.turn,R,onResolve);if(R.type==="activate"){if(M(R.id).kind==="Equipo")dlEquip.remember(R.id,Q);else dlMotion.show(R.id,M(R.id).kind)}if(R.type==="play"&&!v){const bi=Q??ut(document.querySelector(t.turn===0?'[data-card="'+R.id+'"]':".seat1 .identity"));bi&&(y({id:R.id,origin:bi}),u("flight"))}n({...e,g:Re,lesson:guided}),c(null)}O.useEffect(()=>{try{(e.lesson&&e.g.phase==="over"?localStorage.removeItem(bc+".training"):localStorage.setItem(e.lesson?bc+".training":bc,JSON.stringify(e)),!e.lesson&&localStorage.removeItem(bc+".training")),g(!0)}catch{g(!1)}},[e]),O.useEffect(()=>{if(s||w||N||gate21)return;if(forcedReaction(t)){const R=setTimeout(()=>q({type:"pass"}),0);return()=>clearTimeout(R)}if(!A)return;const R=setTimeout(()=>q(guided?lessonMove(t)||tacticalAI(t):tacticalAI(t)),t.phase==="react"?460:780);return()=>clearTimeout(R)},[t,s,w,v,gate21,guided]),O.useEffect(()=>{if(f==="idle")return;const R=setTimeout(()=>f==="round"?u("archive"):f==="equip"?u("duel"):L(),f==="round"?2270:f==="duel"?8450:f==="equip"?4200:3600);return()=>clearTimeout(R)},[f]),O.useEffect(()=>{function R(Q){Q.key==="Escape"&&s!=="home"&&(w?L():c(null))}return window.addEventListener("keydown",R),()=>window.removeEventListener("keydown",R)},[w,s]);function J(R){reviewSet20(false);L(),c(R.lesson?null:"toss"),n(R)}function Ie(R){return p.jsxs("button",{className:"list-card",onClick:()=>U(R),children:[p.jsx(dn,{id:R}),p.jsxs("span",{children:[p.jsx("b",{children:V(R)}),p.jsx("small",{children:Kc(k,R)}),M(R).text]})]},R)}function ke(){return p.jsxs(p.Fragment,{children:[p.jsx("h1",{children:"Estado de la mesa"}),Ae.map(R=>{const Q=k.players[R];return p.jsxs("section",{className:"status-side",children:[p.jsxs("h2",{children:[Jc(R)," · ",Q.hp," Vida · ",Q.wins," victorias"]}),p.jsxs("p",{children:[Q.hand.length," en mano · ",Q.deck.length," en mazo · ",Q.discard.length," en descarte"]}),p.jsx("p",{children:Yc(k,R).join(" · ")}),p.jsx("div",{className:"ledger",children:Ge.map(Re=>p.jsxs("div",{children:[p.jsx("b",{children:ae[Re]}),p.jsx("br",{}),"Archivo ",Hn(k,R)[Re],Hn(k,R)[Re]!==Q.archive[Re]?" (real "+Q.archive[Re]+")":"",p.jsx("br",{}),"Capacidad ",po(k,R,Re)]},Re))}),Q.champion?Ie(Q.champion):p.jsxs("p",{children:[V(l[R])," todavía no entró en juego."]}),[...Q.field.map(Re=>Re.id),...Q.gear.map(Re=>Re.id),...Q.ready,...k.plays[R]?[k.plays[R].id]:[]].map(Ie)]},R)}),k.locations.map(R=>R&&Ie(R.id))]})}const qn=(rd=t.plays[1])==null?void 0:rd.id,kn=w||forcedReaction(t)?"Resolviendo…":N?t.result==="draw"?"Empate":t.result===0?"Ganaste la partida":"Ganó el rival":A?"Turno del rival":Y?"Elegí una opción":t.phase==="react"?t.passed?"El rival pasó":"Tenés prioridad":t.phase==="reply"?"Tu respuesta":"Tu jugada";if(s==="toss")return p.jsx(T20.Toss,{match:e,reduced:v,done:()=>{c(null);if(!v)u("deal")}});if(s==="home")return p.jsx(T20.Lobby,{match:e,play:J,resume:()=>c(null)});return p.jsxs("main",{className:"app-shell arena-v2 board-redesign-v1","data-board-phase":f,children:[guided&&!w&&(!A||gate21)&&!forcedReaction(t)&&p.jsx(Guide21,{match:e,change:n,mode:s,cardId:a,inspect:U,close:()=>c(null)},t.round+"."+t.duel+"."+t.phase),_&&!w&&!s&&!N&&!gate21&&p.jsx("button",{className:"tigerRec",onClick:()=>c("recap"),children:"Duelo anterior"}),s==="recap"&&p.jsx(Record21,{g:t,close:()=>c(null)}),p.jsx(T20.Peek,{coaching:guided,paused:!!s||w||!!gate21||N&&!review20}),p.jsx(T20.Panel,{dark,toggleDark,air,reduced:v,mode:s,set:c,id:a,moves:targets24,send:q,match:e,restart:J,finished:N&&!w&&!review20,resetEnd:()=>reviewSet20(true)}),p.jsxs("header",{children:[p.jsxs("div",{className:"wordmark",children:["DAGGERLIGHT ",p.jsx("sup",{children:"2.1"})]}),p.jsxs("div",{className:"round",children:["RONDA ",k.round," ",p.jsx("i",{})," DUELO ",k.duel]}),p.jsxs("button",{className:"mini-score",onClick:()=>c("state"),children:[k.players[0].wins," – ",k.players[1].wins,p.jsx("small",{children:"VOS · RIVAL"})]}),p.jsxs("nav",{children:[p.jsx("button",{onClick:()=>c("help"),children:"Reglas"}),p.jsxs("button",{"aria-pressed":!v,onClick:()=>{L(),S(!v)},children:["Animación ",v?"off":"on"]}),p.jsx("button",{onClick:()=>c("new"),children:"Nueva partida"}),p.jsx("button",{onClick:()=>c("menu"),children:"Menú"})]}),p.jsx("button",{className:"menu-trigger",onClick:()=>c("menu"),children:"Menú"})]}),p.jsx(mm,{dark,airOn:air.on&&!v,lists23:e.custom||[rn[r].cards,rn[i].cards],table:k,leads:l,lesson:guided,gate21,actions:I,busy:w,reduced:v,entering:d==null?void 0:d.id,dealt:C,inspect:U,send:q,showState:()=>c("state"),openPile:()=>c("pile")}),p.jsxs("footer",{children:[p.jsxs("div",{children:[p.jsx("button",{onClick:()=>c("state"),children:"Estado"}),p.jsx("button",{onClick:()=>c("log"),children:"Historial"})]}),p.jsxs("div",{className:"turn","aria-live":"polite",children:[p.jsx("b",{children:kn}),p.jsx("span",{children:h?w?"":qn?V(qn):_?_.detail.replace("Gana J1","Ganaste").replace("Gana J2","Ganó el rival"):"Tocá para ver · Arrastrá para jugar":"Sin guardado local"})]}),p.jsxs("div",{className:"commands",children:[!!t.stack.length&&p.jsxs("button",{onClick:()=>c("pile"),children:["Pila ",t.stack.length]}),T&&p.jsx("button",{className:"gold",onClick:()=>q(T),children:t.phase!=="react"?"Pase forzoso":t.passed?"Resolver":"Pasar"}),N&&!w&&p.jsx("button",{className:"gold",onClick:()=>reviewSet20(false),children:"Resultado"}),A&&!w&&p.jsx("span",{children:"•••"}),!N&&!w&&!A&&!T&&!forcedReaction(t)&&p.jsx("small",{children:xm[t.phase]})]})]}),f==="entry"&&p.jsx(um,{sequenceId:1,reducedMotion:!1,onComplete:()=>u("deal")}),f==="deal"&&p.jsx(cm,{sequenceId:t.round,reducedMotion:!1,onComplete:L}),f==="flight"&&d&&p.jsx(om,{origin:d.origin,position:d.id,sequenceId:t.log.length,reducedMotion:!1,onLand:()=>dlMotion.show(d.id,M(d.id).kind,t.plays.find(move=>move?.id===d.id)?.prepare),onComplete:L,children:p.jsx(dn,{id:d.id})}),dlMotion.overlay,f==="equip"&&E?.equipment&&p.jsx(DLCardMotion.EquipmentFlight,{stage:E.equipment,done:()=>u("duel"),skip:L}),E&&f==="duel"&&p.jsx(Em,{scene:E,done:(natural)=>{if(natural===true)dlMotion.settle(E.before.locations,E.table.locations);t.round!==E.before.round?u("round"):L()}}),f==="round"&&p.jsx("div",{className:"round-receipt",children:p.jsxs("div",{className:"dl-ceremony-banner",children:[p.jsx("span",{className:"dl-ceremony-backdrop",children:p.jsx("img",{className:"dl-ceremony-art",alt:"",src:st(l[k.players[0].wins>=k.players[1].wins?0:1])})}),"RONDA ",k.round," FINALIZADA",p.jsxs("strong",{children:[k.players[0].wins," – ",k.players[1].wins]}),k.players[0].wins===k.players[1].wins?"EMPATE":k.players[0].wins>k.players[1].wins?"GANASTE LA RONDA":"EL RIVAL GANÓ LA RONDA"]})}),f==="archive"&&p.jsx(sm,{sequenceId:t.round,reducedMotion:!1,onComplete:()=>u("cover")}),(f==="cover"||f==="reveal")&&p.jsx(fm,{round:t.round,sequenceId:t.round,reducedMotion:!1,covered:f==="reveal",onCovered:()=>u("reveal"),onComplete:()=>u("deal"),bannerImage:st(l[t.opener])}),(s==="log"||s==="help")&&p.jsx(wm,{modal:s,match:e,close:()=>c(null),begin:J,open:()=>c("new"),toggle:()=>{L(),S(!v)},reduced:v}),(s==="inspect"||s==="state"||s==="pile"||Y&&!s)&&p.jsx("div",{className:"shade",onClick:()=>c(null),children:p.jsxs("article",{className:s==="inspect"?"inspect":"",role:"dialog","aria-modal":"true",onClick:s==="inspect"?T20.inspectClick:R=>R.stopPropagation(),children:[s&&p.jsx("button",{className:"close",onClick:()=>c(null),"aria-label":"Cerrar",children:"×"}),s==="state"?ke():s==="pile"?p.jsxs(p.Fragment,{children:[p.jsx("h1",{children:"Orden de resolución"}),p.jsx("p",{children:"Se resuelve de arriba hacia abajo al pasar ambos jugadores. Los pases sin activaciones legales son automáticos."}),[...t.stack].reverse().map(({move:R,side:Q},Re)=>p.jsxs("section",{children:[p.jsxs("small",{children:[Re+1," · ",Jc(Q)," ",R.target?" → "+mo(R.target):""]}),Ie(R.id)]},R.id))]}):s==="inspect"?p.jsx(T20.Inspect,{id:a,power:k.players.flatMap(player=>player.field).find(unit=>unit.id===a)?.power},a):p.jsxs(p.Fragment,{children:[p.jsx("h1",{children:(id=t.choice)==null?void 0:id.prompt}),p.jsx(T20.Targets24,{moves:I,send:q})]})]})})]})}const Cm=document.getElementById("root");zc(Cm).render(p.jsx(Pm,{}))})();
+function Pm(){const air=useIvAir();const [dark,setDark]=O.useState(()=>{try{return localStorage.getItem("dl-nocturno")==="1"}catch{return false}});function toggleDark(){try{localStorage.setItem("dl-nocturno",dark?"0":"1")}catch{}setDark(!dark)}const[review20,reviewSet20]=O.useState(false);var ct,rd,id;const[e,n]=O.useState(km),{g:t,human:r,cpu:i}=e,l=[rn[r].cards[0],rn[i].cards[0]],[a,o]=O.useState(""),[s,c]=O.useState("home"),[h,g]=O.useState(!0),[v,S]=O.useState(()=>matchMedia("(prefers-reduced-motion: reduce)").matches||!Element.prototype.animate),[f,u]=O.useState("idle"),[E,m]=O.useState(null),[d,y]=O.useState(null),w=f!=="idle",k=f==="equip"&&E?.equipment?E.equipment.board:E&&["duel","round","archive","cover"].includes(f)?E.table:t,N=t.phase==="over",A=t.turn===1&&!N,guided=e.lesson&&!N,gate21=lessonGate21(e),I=w||forcedReaction(t)?[]:guided&&t.turn===0?[lessonMove(t)].filter(Boolean):ho(t,0),_=[...t.log].reverse().find(R=>R.kind==="result"),T=I.find(R=>R.type==="pass"),Y=t.choice&&t.turn===0&&!w,fe=Bt(I,a),B=k.players.flatMap(R=>R.gear.filter(Q=>Q.on===a).map(Q=>Q.id)),x=(ct=k.players.flatMap(R=>R.gear).find(R=>R.id===a))==null?void 0:ct.on,z=k.players.some(R=>R.field.some(Q=>Q.id===a))&&[...k.log].reverse().find(R=>R.kind==="power"&&R.source===a),F=z?k.log.filter(R=>R.round===z.round&&R.duel===z.duel&&R.target===a&&["reduce","silence","modify","affinity","equip"].includes(R.kind)):[],C=E?t.players[0].hand.filter(R=>!E.before.players[0].hand.includes(R)):t.players[0].hand;T20.useHistory22(e);const dlMotion=DLCardMotion.useCardMotion(v,f),dlEquip=DLCardMotion.useEquipment();O.useEffect(()=>{if(!v&&s!=="home")dlLoad().then(mod=>mod.preload()).catch(()=>{})},[v,s==="home"]);const [targets24,setTargets24]=O.useState([]);function U(R,targets){if(gate21&&!(gate21.startsWith("ver")&&I.some(move=>move.id===R)))return;if(!w){o(R);setTargets24(Array.isArray(targets)?targets:[]);c(Array.isArray(targets)?"move":"inspect")}}function L(){u("idle"),m(null),y(null)}function q(R,Q){if(w||N||gate21)return;const onResolve=bi=>{if(!v){const eq=dlEquip.prepare(t,bi.table);m({...bi,before:t,equipment:eq});u(eq?"equip":"duel")}},Re=R.type==="pass"&&forcedReaction(t)?advanceForcedReactions(t,onResolve):_p(t,t.turn,R,onResolve);if(R.type==="activate"){if(M(R.id).kind==="Equipo")dlEquip.remember(R.id,Q);else dlMotion.show(R.id,M(R.id).kind)}if(R.type==="play"&&!v){const bi=Q??ut(document.querySelector(t.turn===0?'[data-card="'+R.id+'"]':".seat1 .identity"));bi&&(y({id:R.id,origin:bi}),u("flight"))}n({...e,g:Re,lesson:guided,playtestId:e.playtestId||crypto.randomUUID()}),c(null)}O.useEffect(()=>{try{(e.lesson&&e.g.phase==="over"?localStorage.removeItem(bc+".training"):localStorage.setItem(e.lesson?bc+".training":bc,JSON.stringify(e)),!e.lesson&&localStorage.removeItem(bc+".training")),g(!0)}catch{g(!1)}},[e]),O.useEffect(()=>{if(s||w||N||gate21)return;if(forcedReaction(t)){const R=setTimeout(()=>q({type:"pass"}),0);return()=>clearTimeout(R)}if(!A)return;const R=setTimeout(()=>q(guided?lessonMove(t)||tacticalAI(t):tacticalAI(t)),t.phase==="react"?460:780);return()=>clearTimeout(R)},[t,s,w,v,gate21,guided]),O.useEffect(()=>{if(f==="idle")return;const R=setTimeout(()=>f==="round"?u("archive"):f==="equip"?u("duel"):L(),f==="round"?2270:f==="duel"?8450:f==="equip"?4200:3600);return()=>clearTimeout(R)},[f]),O.useEffect(()=>{function R(Q){Q.key==="Escape"&&s!=="home"&&(w?L():c(null))}return window.addEventListener("keydown",R),()=>window.removeEventListener("keydown",R)},[w,s]);function J(R){reviewSet20(false);L(),c(R.lesson?null:"toss"),n({...R,playtestId:crypto.randomUUID()})}function Ie(R){return p.jsxs("button",{className:"list-card",onClick:()=>U(R),children:[p.jsx(dn,{id:R}),p.jsxs("span",{children:[p.jsx("b",{children:V(R)}),p.jsx("small",{children:Kc(k,R)}),M(R).text]})]},R)}function ke(){return p.jsxs(p.Fragment,{children:[p.jsx("h1",{children:"Estado de la mesa"}),Ae.map(R=>{const Q=k.players[R];return p.jsxs("section",{className:"status-side",children:[p.jsxs("h2",{children:[Jc(R)," · ",Q.hp," Vida · ",Q.wins," victorias"]}),p.jsxs("p",{children:[Q.hand.length," en mano · ",Q.deck.length," en mazo · ",Q.discard.length," en descarte"]}),p.jsx("p",{children:Yc(k,R).join(" · ")}),p.jsx("div",{className:"ledger",children:Ge.map(Re=>p.jsxs("div",{children:[p.jsx("b",{children:ae[Re]}),p.jsx("br",{}),"Archivo ",Hn(k,R)[Re],Hn(k,R)[Re]!==Q.archive[Re]?" (real "+Q.archive[Re]+")":"",p.jsx("br",{}),"Capacidad ",po(k,R,Re)]},Re))}),Q.champion?Ie(Q.champion):p.jsxs("p",{children:[V(l[R])," todavía no entró en juego."]}),[...Q.field.map(Re=>Re.id),...Q.gear.map(Re=>Re.id),...Q.ready,...k.plays[R]?[k.plays[R].id]:[]].map(Ie)]},R)}),k.locations.map(R=>R&&Ie(R.id))]})}const qn=(rd=t.plays[1])==null?void 0:rd.id,kn=w||forcedReaction(t)?"Resolviendo…":N?t.result==="draw"?"Empate":t.result===0?"Ganaste la partida":"Ganó el rival":A?"Turno del rival":Y?"Elegí una opción":t.phase==="react"?t.passed?"El rival pasó":"Tenés prioridad":t.phase==="reply"?"Tu respuesta":"Tu jugada";if(s==="toss")return p.jsx(T20.Toss,{match:e,reduced:v,done:()=>{c(null);if(!v)u("deal")}});if(s==="home")return p.jsx(T20.Lobby,{match:e,play:J,resume:()=>c(null)});return p.jsxs("main",{className:"app-shell arena-v2 board-redesign-v1","data-board-phase":f,children:[guided&&!w&&(!A||gate21)&&!forcedReaction(t)&&p.jsx(Guide21,{match:e,change:n,mode:s,cardId:a,inspect:U,close:()=>c(null)},t.round+"."+t.duel+"."+t.phase),_&&!w&&!s&&!N&&!gate21&&p.jsx("button",{className:"tigerRec",onClick:()=>c("recap"),children:"Duelo anterior"}),s==="recap"&&p.jsx(Record21,{g:t,close:()=>c(null)}),p.jsx(T20.Peek,{coaching:guided,paused:!!s||w||!!gate21||N&&!review20}),p.jsx(T20.Panel,{dark,toggleDark,air,reduced:v,mode:s,set:c,id:a,moves:targets24,send:q,match:e,restart:J,finished:N&&!w&&!review20,resetEnd:()=>reviewSet20(true)}),p.jsxs("header",{children:[p.jsxs("div",{className:"wordmark",children:["DAGGERLIGHT ",p.jsx("sup",{children:"2.2"})]}),p.jsxs("div",{className:"round",children:["RONDA ",k.round," ",p.jsx("i",{})," DUELO ",k.duel]}),p.jsxs("button",{className:"mini-score",onClick:()=>c("state"),children:[k.players[0].wins," – ",k.players[1].wins,p.jsx("small",{children:"VOS · RIVAL"})]}),p.jsxs("nav",{children:[p.jsx("button",{onClick:()=>c("help"),children:"Reglas"}),p.jsxs("button",{"aria-pressed":!v,onClick:()=>{L(),S(!v)},children:["Animación ",v?"off":"on"]}),p.jsx("button",{onClick:()=>c("new"),children:"Nueva partida"}),p.jsx("button",{onClick:()=>c("menu"),children:"Menú"})]}),p.jsx("button",{className:"menu-trigger",onClick:()=>c("menu"),children:"Menú"})]}),p.jsx(mm,{dark,airOn:air.on&&!v,lists23:e.custom||[rn[r].cards,rn[i].cards],table:k,leads:l,lesson:guided,gate21,actions:I,busy:w,reduced:v,entering:d==null?void 0:d.id,dealt:C,inspect:U,send:q,showState:()=>c("state"),openPile:()=>c("pile")}),p.jsxs("footer",{children:[p.jsxs("div",{children:[p.jsx("button",{onClick:()=>c("state"),children:"Estado"}),p.jsx("button",{onClick:()=>c("log"),children:"Historial"})]}),p.jsxs("div",{className:"turn","aria-live":"polite",children:[p.jsx("b",{children:kn}),p.jsx("span",{children:h?w?"":qn?V(qn):_?_.detail.replace("Gana J1","Ganaste").replace("Gana J2","Ganó el rival"):"Tocá para ver · Arrastrá para jugar":"Sin guardado local"})]}),p.jsxs("div",{className:"commands",children:[!!t.stack.length&&p.jsxs("button",{onClick:()=>c("pile"),children:["Pila ",t.stack.length]}),T&&p.jsx("button",{className:"gold",onClick:()=>q(T),children:t.phase!=="react"?"Pase forzoso":t.passed?"Resolver":"Pasar"}),N&&!w&&p.jsx("button",{className:"gold",onClick:()=>reviewSet20(false),children:"Resultado"}),A&&!w&&p.jsx("span",{children:"•••"}),!N&&!w&&!A&&!T&&!forcedReaction(t)&&p.jsx("small",{children:xm[t.phase]})]})]}),f==="entry"&&p.jsx(um,{sequenceId:1,reducedMotion:!1,onComplete:()=>u("deal")}),f==="deal"&&p.jsx(cm,{sequenceId:t.round,reducedMotion:!1,onComplete:L}),f==="flight"&&d&&p.jsx(om,{origin:d.origin,position:d.id,sequenceId:t.log.length,reducedMotion:!1,onLand:()=>dlMotion.show(d.id,M(d.id).kind,t.plays.find(move=>move?.id===d.id)?.prepare),onComplete:L,children:p.jsx(dn,{id:d.id})}),dlMotion.overlay,f==="equip"&&E?.equipment&&p.jsx(DLCardMotion.EquipmentFlight,{stage:E.equipment,done:()=>u("duel"),skip:L}),E&&f==="duel"&&p.jsx(Em,{scene:E,done:(natural)=>{if(natural===true)dlMotion.settle(E.before.locations,E.table.locations);t.round!==E.before.round?u("round"):L()}}),f==="round"&&p.jsx("div",{className:"round-receipt",children:p.jsxs("div",{className:"dl-ceremony-banner",children:[p.jsx("span",{className:"dl-ceremony-backdrop",children:p.jsx("img",{className:"dl-ceremony-art",alt:"",src:st(l[k.players[0].wins>=k.players[1].wins?0:1])})}),"RONDA ",k.round," FINALIZADA",p.jsxs("strong",{children:[k.players[0].wins," – ",k.players[1].wins]}),k.players[0].wins===k.players[1].wins?"EMPATE":k.players[0].wins>k.players[1].wins?"GANASTE LA RONDA":"EL RIVAL GANÓ LA RONDA"]})}),f==="archive"&&p.jsx(sm,{sequenceId:t.round,reducedMotion:!1,onComplete:()=>u("cover")}),(f==="cover"||f==="reveal")&&p.jsx(fm,{round:t.round,sequenceId:t.round,reducedMotion:!1,covered:f==="reveal",onCovered:()=>u("reveal"),onComplete:()=>u("deal"),bannerImage:st(l[t.opener])}),(s==="log"||s==="help")&&p.jsx(wm,{modal:s,match:e,close:()=>c(null),begin:J,open:()=>c("new"),toggle:()=>{L(),S(!v)},reduced:v}),(s==="inspect"||s==="state"||s==="pile"||Y&&!s)&&p.jsx("div",{className:"shade",onClick:()=>c(null),children:p.jsxs("article",{className:s==="inspect"?"inspect":"",role:"dialog","aria-modal":"true",onClick:s==="inspect"?T20.inspectClick:R=>R.stopPropagation(),children:[s&&p.jsx("button",{className:"close",onClick:()=>c(null),"aria-label":"Cerrar",children:"×"}),s==="state"?ke():s==="pile"?p.jsxs(p.Fragment,{children:[p.jsx("h1",{children:"Orden de resolución"}),p.jsx("p",{children:"Se resuelve de arriba hacia abajo al pasar ambos jugadores. Los pases sin activaciones legales son automáticos."}),[...t.stack].reverse().map(({move:R,side:Q},Re)=>p.jsxs("section",{children:[p.jsxs("small",{children:[Re+1," · ",Jc(Q)," ",R.target?" → "+mo(R.target):""]}),Ie(R.id)]},R.id))]}):s==="inspect"?p.jsx(T20.Inspect,{id:a,power:k.players.flatMap(player=>player.field).find(unit=>unit.id===a)?.power},a):p.jsxs(p.Fragment,{children:[p.jsx("h1",{children:(id=t.choice)==null?void 0:id.prompt}),p.jsx(T20.Targets24,{moves:I,send:q})]})]})})]})}const Cm=document.getElementById("root");zc(Cm).render(p.jsx(Pm,{}))})();
 </script></body>
 </html>
