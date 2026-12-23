@@ -2131,43 +2131,128 @@ function enabled22() {
         return false;
     }
 }
+const notePrefix22 = 'daggerlight.note.22.';
+const pending22 = new Map();
+const delivered22 = new Set();
+let retryTimer22;
+let retryDelay22 = 15000;
 async function send22(event, properties, uuid, timestamp) {
     if (!project22)
-        throw Error('Sin conexión al proyecto.');
-    const response = await fetch(project22.host + '/i/v0/e/', {
-        method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
-        headers: { 'Content-Type': 'text/plain' }, signal: AbortSignal.timeout(12000),
-        body: JSON.stringify({ api_key: project22.token, event, uuid, timestamp,
-            properties: { ...properties, version: '2.2', distinct_id: properties.match_id || uuid,
-                $process_person_profile: false, $geoip_disable: true, $ip: null } })
+        throw Error('Falta la configuración de PostHog.');
+    const distinct_id = properties.match_id || uuid;
+    const body = JSON.stringify({
+        api_key: project22.token, event, distinct_id, uuid, timestamp,
+        properties: { ...properties, version: '2.2', distinct_id,
+            $process_person_profile: false, $geoip_disable: true, $ip: null }
     });
-    if (!response.ok || (await response.json()).status !== 'Ok')
-        throw Error('No se pudo enviar.');
+    // Use a simple cross-origin request, including in the offline HTML build.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+        const response = await fetch(project22.host + '/capture/', {
+            method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer',
+            headers: { 'Content-Type': 'text/plain' }, signal: controller.signal, body
+        });
+        if (!response.ok)
+            throw Error('PostHog ' + response.status);
+        const receipt = await response.json();
+        if (receipt.status !== 'Ok')
+            throw Error('Sin confirmación de PostHog.');
+    }
+    finally {
+        clearTimeout(timer);
+    }
+}
+function changed22() {
+    window.dispatchEvent(new Event('daggerlight-delivery'));
+}
+function retry22() {
+    if (retryTimer22)
+        return;
+    retryTimer22 = setTimeout(() => {
+        retryTimer22 = null;
+        flush22();
+    }, retryDelay22);
+    retryDelay22 = Math.min(300000, retryDelay22 * 2);
+}
+function savedNotes22() {
+    const notes = [];
+    try {
+        for (const key of Object.keys(localStorage)) {
+            if (!key.startsWith(notePrefix22))
+                continue;
+            const note = JSON.parse(localStorage.getItem(key));
+            if (note?.uuid && key === notePrefix22 + note.uuid)
+                notes.push(note);
+        }
+    }
+    catch { }
+    return notes;
+}
+function deliverNote22(note) {
+    const { uuid, stats, date } = note;
+    if (delivered22.has(uuid))
+        return Promise.resolve();
+    if (pending22.has(uuid))
+        return pending22.get(uuid);
+    const task = send22('daggerlight_playtest_note', stats, uuid, date).then(() => {
+        delivered22.add(uuid);
+        try {
+            localStorage.removeItem(notePrefix22 + uuid);
+        }
+        catch { }
+        changed22();
+    }).finally(() => pending22.delete(uuid));
+    pending22.set(uuid, task);
+    return task;
 }
 let uploading22 = false;
 async function flush22() {
-    if (!project22 || uploading22 || !enabled22())
+    if (!project22 || uploading22)
         return;
     uploading22 = true;
+    let failed = false;
     try {
-        for (const entry of readCases(queueKey22)) {
-            if (!enabled22())
+        // Explicit feedback is independent of automatic match sharing.
+        for (const note of savedNotes22()) {
+            try {
+                await deliverNote22(note);
+            }
+            catch {
+                failed = true;
                 break;
-            await send22('daggerlight_match_completed', entry.stats, entry.stats.match_id, entry.date);
-            const rest = readCases(queueKey22).filter(x => x.stats.match_id !== entry.stats.match_id);
-            localStorage.setItem(queueKey22, JSON.stringify(rest));
+            }
         }
+        if (enabled22())
+            for (const entry of readCases(queueKey22)) {
+                if (!enabled22())
+                    break;
+                await send22('daggerlight_match_completed', entry.stats, entry.stats.match_id, entry.date);
+                const rest = readCases(queueKey22).filter(x => x.stats.match_id !== entry.stats.match_id);
+                localStorage.setItem(queueKey22, JSON.stringify(rest));
+                changed22();
+            }
     }
-    catch { /* Retry on reconnect or next visit with the same event UUID. */ }
+    catch {
+        failed = true;
+    }
     finally {
         uploading22 = false;
+        if (failed || savedNotes22().length || (enabled22() && readCases(queueKey22).length))
+            retry22();
+        else
+            retryDelay22 = 15000;
     }
 }
 function useHistory22(match) {
     useEffect(() => {
         flush22();
         window.addEventListener('online', flush22);
-        return () => window.removeEventListener('online', flush22);
+        window.addEventListener('pageshow', flush22);
+        return () => {
+            window.removeEventListener('online', flush22);
+            window.removeEventListener('pageshow', flush22);
+        };
     }, []);
     useEffect(() => {
         if (match.lesson || !match.playtestId || match.g.phase !== 'over')
@@ -2179,7 +2264,7 @@ function useHistory22(match) {
         try {
             localStorage.setItem(historyKey22, JSON.stringify([entry, ...history].slice(0, 100)));
             if (project22 && enabled22()) {
-                localStorage.setItem(queueKey22, JSON.stringify([...readCases(queueKey22), entry].slice(-100)));
+                localStorage.setItem(queueKey22, JSON.stringify([...readCases(queueKey22), entry]));
                 flush22();
             }
         }
@@ -2196,12 +2281,19 @@ function Totals22({ stats }) {
 function Sharing22() {
     const [enabled, setEnabled] = useState(enabled22);
     const [problem, warn] = useState('');
+    const [pending, refresh] = useState(() => readCases(queueKey22).length);
+    useEffect(() => {
+        const update = () => refresh(readCases(queueKey22).length);
+        window.addEventListener('daggerlight-delivery', update);
+        return () => window.removeEventListener('daggerlight-delivery', update);
+    }, []);
     function toggle() {
         try {
             localStorage.setItem(statsOff22, enabled ? '1' : '0');
             if (enabled)
                 localStorage.removeItem(queueKey22);
             setEnabled(!enabled);
+            changed22();
         }
         catch {
             warn('El navegador no pudo guardar la preferencia.');
@@ -2210,6 +2302,8 @@ function Sharing22() {
     return project22 ? React.createElement("label", { className: "privacy22" },
         React.createElement("input", { type: "checkbox", checked: enabled, onChange: toggle }),
         "Compartir resultados y listas de cartas con Daggerlight en PostHog, sin tu nombre ni avatar. ",
+        enabled && pending > 0 && ('Envíos pendientes: ' + pending + '. Se reintentarán automáticamente.'),
+        " ",
         problem) : null;
 }
 function History22({ back }) {
@@ -2259,18 +2353,39 @@ function Note22({ match, back, issue = false }) {
     const [message, write] = useState(''), [state, mark] = useState('');
     const [uuid, renew] = useState(() => crypto.randomUUID());
     const sending = state === 'sending';
+    const queued = state === 'queued';
+    const attempt = useRef(null);
+    const [copied, setCopied] = useState(false);
+    useEffect(() => {
+        const update = () => { if (delivered22.has(uuid))
+            mark('sent'); };
+        window.addEventListener('daggerlight-delivery', update);
+        return () => window.removeEventListener('daggerlight-delivery', update);
+    }, [uuid]);
     const stats = match ? summary22(match) : {};
     async function submit(e) {
         e.preventDefault();
         if (!message.trim() || sending)
             return;
         mark('sending');
+        if (attempt.current?.uuid !== uuid) {
+            attempt.current = { uuid, date: new Date().toISOString(), stats: { ...stats, topic, message: message.trim() } };
+        }
+        const note = attempt.current;
+        let saved = false;
         try {
-            await send22('daggerlight_playtest_note', { ...stats, topic, message: message.trim() }, uuid, new Date().toISOString());
+            localStorage.setItem(notePrefix22 + uuid, JSON.stringify(note));
+            saved = true;
+        }
+        catch { }
+        try {
+            await deliverNote22(note);
             mark('sent');
         }
         catch {
-            mark('error');
+            mark(saved ? 'queued' : 'error');
+            if (saved)
+                retry22();
         }
     }
     return React.createElement("div", { className: "shade journal22" },
@@ -2293,8 +2408,8 @@ function Note22({ match, back, issue = false }) {
                         stats.duel),
                     React.createElement("label", null,
                         "Tema",
-                        React.createElement("select", { disabled: sending, value: topic, onChange: e => { choose(e.target.value); renew(crypto.randomUUID()); } }, ['Opinión', 'Lo que me gustó', 'Idea de carta', 'Nueva mecánica', 'Balance', 'Reglas', 'Error'].map(t => React.createElement("option", { key: t }, t)))),
-                    React.createElement("textarea", { "aria-label": "Mensaje", required: true, disabled: sending, maxLength: 1800, value: message, onChange: e => { write(e.target.value); if (state === 'error') {
+                        React.createElement("select", { disabled: sending || queued, value: topic, onChange: e => { choose(e.target.value); renew(crypto.randomUUID()); } }, ['Opinión', 'Lo que me gustó', 'Idea de carta', 'Nueva mecánica', 'Balance', 'Reglas', 'Error'].map(t => React.createElement("option", { key: t }, t)))),
+                    React.createElement("textarea", { "aria-label": "Mensaje", required: true, disabled: sending, readOnly: queued, maxLength: 1800, value: message, onChange: e => { write(e.target.value); if (state === 'error') {
                             renew(crypto.randomUUID());
                             mark('');
                         } }, placeholder: topic === 'Error' ? '¿Qué jugaste? ¿Qué esperabas que pasara y qué pasó?' : '¿Qué te gustaría contarnos?' }),
@@ -2302,8 +2417,18 @@ function Note22({ match, back, issue = false }) {
                         "El equipo de Daggerlight recibir\u00E1 tu mensaje",
                         match ? ' y el resumen de la partida con ambos mazos' : '',
                         " en PostHog. Evit\u00E1 incluir datos personales."),
-                    state === 'error' && React.createElement("p", { role: "alert" }, "No pudimos confirmar el env\u00EDo. Revis\u00E1 tu conexi\u00F3n y volv\u00E9 a intentar."),
-                    React.createElement("button", { className: "gold", disabled: sending || !message.trim() }, sending ? 'Enviando…' : 'Enviar'))));
+                    queued && React.createElement("p", { role: "alert" }, "Mensaje guardado en este navegador. Pod\u00E9s cerrar esta ventana. Volveremos a intentar el env\u00EDo mientras juegues o cuando vuelvas a abrir el juego. Si sigue pendiente, revis\u00E1 si el navegador bloquea PostHog."),
+                    state === 'error' && React.createElement("p", { role: "alert" }, "No pudimos enviar ni guardar el mensaje. Copialo antes de cerrar."),
+                    (queued || state === 'error') && React.createElement("button", { type: "button", onClick: async () => {
+                            try {
+                                await navigator.clipboard.writeText(message);
+                                setCopied(true);
+                            }
+                            catch {
+                                document.querySelector('.journal22 textarea')?.select();
+                            }
+                        } }, copied ? 'Copiado' : 'Copiar mensaje'),
+                    React.createElement("button", { className: "gold", disabled: sending || !message.trim() }, sending ? 'Enviando…' : queued ? 'Reintentar' : 'Enviar'))));
 }
 function ChampionGallery({ choose, close }) {
     const [selected, select] = useState(leaders[0]);
